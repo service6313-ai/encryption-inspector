@@ -204,7 +204,7 @@ class LicensingChannel(private val context: Context) : MethodChannel.MethodCallH
         productId: String,
         saveOnValid: Boolean
     ): Map<String, Any> {
-        val clean = rawToken.replace(Regex("\\s+"), "")
+        val clean = rawToken.replace(Regex("\\\\s+"), "")
         val parts = clean.split(".")
         if (parts.size != 3 || parts[0] != TOKEN_PREFIX) {
             return mapOf("valid" to false, "message" to "Invalid activation token format (must start with STI1.).")

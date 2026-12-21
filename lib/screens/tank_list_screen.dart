@@ -156,9 +156,9 @@ class _TankListScreenState extends State<TankListScreen> {
                     spaceType: spaceType,
                     tankNumber: tankNum,
                     side: side,
+                    displayName: buildPreview(),
                     inspectionDate: dateCtrl.text.trim(),
                     frameBounds: frameCtrl.text.trim(),
-                    sortOrder: existing?.sortOrder ?? (_tanks.length + 1),
                   );
                   await DatabaseService.instance.upsertTank(model);
                   if (ctx.mounted) Navigator.pop(ctx);
@@ -174,24 +174,14 @@ class _TankListScreenState extends State<TankListScreen> {
   }
 
   Future<void> _captureForTank(TankSection tank) async {
-    final result = await Navigator.push<ProcessedSquarePhoto>(
-      context,
-      MaterialPageRoute(
-        builder: (_) => PhotoCaptureScreen(inspectionId: _report.id, tankTitle: tank.displayName),
-      ),
-    );
-    if (result == null || !mounted) return;
     final nextOrder = (_photosByTank[tank.id]?.length ?? 0) + 1;
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => AnnotationEditorScreen(
+        builder: (_) => PhotoCaptureScreen(
           report: _report,
           tank: tank,
-          newPhotoId: const Uuid().v4(),
-          newRawPath: result.rawPath,
-          newThumbPath: result.thumbPath,
-          sortOrder: nextOrder,
+          nextSortOrder: nextOrder,
         ),
       ),
     );

@@ -113,31 +113,17 @@ class _AnnotationEditorScreenState extends State<AnnotationEditorScreen> {
     await DatabaseService.instance.upsertPhoto(_buildEntry());
     if (!mounted) return;
     if (captureNext) {
-      final nextPhoto = await Navigator.push<ProcessedSquarePhoto>(
+      Navigator.pushReplacement(
         context,
         MaterialPageRoute(
           builder: (_) => PhotoCaptureScreen(
-            inspectionId: widget.report.id,
-            tankTitle: widget.tank.displayName,
+            report: widget.report,
+            tank: widget.tank,
+            nextSortOrder: (widget.existingPhoto?.sortOrder ?? widget.sortOrder) + 1,
           ),
         ),
       );
-      if (nextPhoto != null && mounted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-            builder: (_) => AnnotationEditorScreen(
-              report: widget.report,
-              tank: widget.tank,
-              newPhotoId: const Uuid().v4(),
-              newRawPath: nextPhoto.rawPath,
-              newThumbPath: nextPhoto.thumbPath,
-              sortOrder: (widget.existingPhoto?.sortOrder ?? widget.sortOrder) + 1,
-            ),
-          ),
-        );
-        return;
-      }
+      return;
     }
     Navigator.pop(context, true);
   }
@@ -399,7 +385,6 @@ class _AnnotationEditorScreenState extends State<AnnotationEditorScreen> {
             FrameAutoSuggestField(
               tankId: widget.tank.id,
               controller: _numberCtrl,
-              label: 'Frame / Member No. (e.g. 45, FR 40-45)',
               onChanged: (_) => setState(_syncAutoRemarks),
             ),
             const SizedBox(height: 10),

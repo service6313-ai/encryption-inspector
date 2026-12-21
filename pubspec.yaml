@@ -1,0 +1,33 @@
+name: ship_tank_inspector
+description: Complete offline-first Android & iOS Ship Photo Inspection Reporting App matching Class WBT/Hull photo report standards with 1:1 square capture, vector annotations, 4-stage corrosion grading, and on-device DOCX/PDF export.
+publish_to: 'none'
+version: 2.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  sqflite: ^2.3.3+1
+  path: ^1.9.0
+  path_provider: ^2.1.4
+  camera: ^0.11.0+2
+  image_picker: ^1.1.2
+  image: ^4.2.0
+  pdf: ^3.11.1
+  printing: ^5.13.2
+  archive: ^3.6.1
+  share_plus: ^10.0.2
+  open_filex: ^4.5.0
+  uuid: ^4.4.2
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

@@ -319,6 +319,8 @@ PROGUARD_RULES = """# Preserve Flutter & offline licensing bridge classes under 
 -keep class io.flutter.plugin.** { *; }
 -keep class io.flutter.embedding.** { *; }
 -keep class **LicensingChannel { *; }
+-dontwarn com.google.android.play.core.**
+-keep class com.google.android.play.core.** { *; }
 """
 
 matches = glob.glob("android/app/src/main/kotlin/**/MainActivity.kt", recursive=True)
